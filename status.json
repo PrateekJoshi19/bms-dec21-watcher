@@ -1,0 +1,30 @@
+{
+  "updated_at": "05:17:17 PM",
+  "targets": [
+    {
+      "movie": "Avengers: Doomsday (English)",
+      "venue": "PVR: Superplex Mall Of India, Noida",
+      "format_tag": "PXL",
+      "url": "https://in.bookmyshow.com/movies/national-capital-region-ncr/avengers-doomsday/buytickets/ET00526366/20261221?etCodes=*&language=english&refEventCode=ET00526366",
+      "found": false,
+      "status": "Dec 21 page open, waiting for PVR: Superplex Mall Of India, Noida (PXL)",
+      "last_checked": "05:17:13 PM"
+    },
+    {
+      "movie": "Dune: Part Three (English)",
+      "venue": "PVR IMAX with Laser, Priya: Delhi",
+      "format_tag": "IMAX",
+      "url": "https://in.bookmyshow.com/movies/national-capital-region-ncr/dune-part-three/buytickets/ET00526290/20261221?etCodes=ET00526290&language=english&refEventCode=ET00526290",
+      "found": false,
+      "status": "Dec 21 page open, waiting for PVR IMAX with Laser, Priya: Delhi (IMAX)",
+      "last_checked": "05:17:17 PM"
+    }
+  ],
+  "logs": [
+    "[05:17:17 PM] Dec 21 page open, waiting for PVR IMAX with Laser, Priya: Delhi (IMAX)",
+    "[05:17:13 PM] Checking Dune: Part Three (English) -> PVR IMAX with Laser, Priya: Delhi [IMAX]...",
+    "[05:17:13 PM] Dec 21 page open, waiting for PVR: Superplex Mall Of India, Noida (PXL)",
+    "[05:17:08 PM] Checking Avengers: Doomsday (English) -> PVR: Superplex Mall Of India, Noida [PXL]...",
+    "[05:17:07 PM] \ud83d\ude80 Starting real-time BookMyShow monitor (checking every ~55s)..."
+  ]
+}
