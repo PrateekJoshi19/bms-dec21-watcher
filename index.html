@@ -10,7 +10,7 @@
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
     .header h1 { font-size: 1.5rem; font-weight: 700; }
     .header p { color: #94a3b8; font-size: 0.9rem; margin-top: 4px; }
-    .btn-test { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-test { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
     .btn-test:hover { background: #1d4ed8; }
     .card { background: #161f33; border: 1px solid #27344f; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .badge { display: inline-block; background: #24314d; color: #93c5fd; font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
@@ -70,19 +70,15 @@
     }
 
     function sendTestAlert() {
-      const payload = JSON.stringify({
-        topic: 'prateek-bms-dec21-tickets',
-        title: 'Test Alert from Tracker',
-        message: 'Your GitHub cloud tracker dashboard pinged your phone!',
-        priority: 5,
-        tags: ['bell']
-      });
-      const sent = navigator.sendBeacon('https://ntfy.sh', new Blob([payload], { type: 'text/plain' }));
-      if (sent) {
-        alert('Urgent test alert sent! Check your locked phones.');
-      } else {
-        window.open('https://ntfy.sh/prateek-bms-dec21-tickets', '_blank');
-      }
+      const url = 'https://ntfy.sh/prateek-bms-dec21-tickets/publish'
+        + '?title=' + encodeURIComponent('Test Alert from Tracker')
+        + '&message=' + encodeURIComponent('Your GitHub cloud tracker dashboard pinged your phone!')
+        + '&priority=urgent'
+        + '&tags=bell'
+        + '&t=' + Date.now();
+      const img = new Image();
+      img.src = url;
+      alert('Urgent test alert triggered! Check your locked phones.');
     }
 
     loadStatus();
