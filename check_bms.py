@@ -54,7 +54,8 @@ def push_dashboard_status():
         subprocess.run(["git", "config", "user.email", "bot@users.noreply.github.com"], check=False)
         subprocess.run(["git", "add", "status.json"], check=False)
         subprocess.run(["git", "commit", "-m", "chore: update tracker status [skip ci]"], check=False)
-        subprocess.run(["git", "push"], check=False)
+        subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=False)
+        subprocess.run(["git", "push", "origin", "main"], check=False)
     except Exception as e:
         print(f"Dashboard sync error: {e}", flush=True)
 
