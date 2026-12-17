@@ -30,7 +30,7 @@
       <h1>BookMyShow Dec 21 Tracker</h1>
       <p id="subtitle">Cloud monitor checking every ~55s for Mon, 21 Dec 2026 showtimes</p>
     </div>
-    <button class="btn-test" onclick="sendTestAlert()">🔔 Test Phone Alert</button>
+    <a class="btn-test" target="_blank" href="https://ntfy.sh/prateek-bms-dec21-tickets/publish?title=Test+Alert+from+Tracker&message=Your+GitHub+cloud+tracker+dashboard+pinged+your+phone!&priority=urgent&tags=bell">🔔 Test Phone Alert</a>
   </div>
 
   <div id="cards"></div>
@@ -41,7 +41,7 @@
   <script>
     async function loadStatus() {
       try {
-        const res = await fetch('./status.json?t=' + Date.now());
+        const res = await fetch('https://raw.githubusercontent.com/PrateekJoshi19/bms-dec21-watcher/main/status.json?t=' + Date.now());
         if (!res.ok) throw new Error('Waiting for first status update...');
         const data = await res.json();
 
@@ -67,18 +67,6 @@
       } catch (err) {
         document.getElementById('logs').textContent = err.message;
       }
-    }
-
-    function sendTestAlert() {
-      const url = 'https://ntfy.sh/prateek-bms-dec21-tickets/publish'
-        + '?title=' + encodeURIComponent('Test Alert from Tracker')
-        + '&message=' + encodeURIComponent('Your GitHub cloud tracker dashboard pinged your phone!')
-        + '&priority=urgent'
-        + '&tags=bell'
-        + '&t=' + Date.now();
-      const img = new Image();
-      img.src = url;
-      alert('Urgent test alert triggered! Check your locked phones.');
     }
 
     loadStatus();
