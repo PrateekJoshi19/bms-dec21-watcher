@@ -1,0 +1,26 @@
+name: BMS Dec 21 Ticket Watcher
+
+on:
+  schedule:
+    # Runs automatically every 5 minutes, 24/7
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # Lets you click "Run workflow" manually to test right now
+
+jobs:
+  check-tickets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright & Requests
+        run: |
+          pip install playwright requests
+          playwright install chromium
+
+      - name: Run BookMyShow Check
+        run: python check_bms.py
