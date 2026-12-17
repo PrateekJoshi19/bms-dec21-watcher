@@ -2,13 +2,22 @@ name: BMS Dec 21 Ticket Watcher
 
 on:
   schedule:
-    # Runs automatically every 5 minutes, 24/7
-    - cron: '*/5 * * * *'
-  workflow_dispatch: # Lets you click "Run workflow" manually to test right now
+    # Safety backup: starts a fresh session if none is currently running
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+# Ensures only ONE real-time runner is active at a time (never kills an active loop)
+concurrency:
+  group: bms-realtime-watcher
+  cancel-in-progress: false
+
+permissions:
+  actions: write
 
 jobs:
   check-tickets:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
 
@@ -22,5 +31,11 @@ jobs:
           pip install playwright requests
           playwright install chromium
 
-      - name: Run BookMyShow Check
+      - name: Run Real-Time BookMyShow Monitor
         run: python check_bms.py
+
+      - name: Chain Next Real-Time Session
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run watch.yml
