@@ -70,12 +70,19 @@
     }
 
     async function sendTestAlert() {
-      await fetch('https://ntfy.sh/prateek-bms-dec21-tickets', {
-        method: 'POST',
-        headers: { 'Title': 'Test Alert from Tracker Dashboard', 'Priority': 'urgent', 'Tags': 'bell' },
-        body: 'Your GitHub cloud tracker dashboard pinged your phone!'
-      });
-      alert('Urgent test alert sent to your phones!');
+      try {
+        await fetch(
+          'https://ntfy.sh/prateek-bms-dec21-tickets?title=Test+Alert+from+Tracker&priority=urgent&tags=bell',
+          {
+            method: 'POST',
+            mode: 'no-cors',
+            body: 'Your GitHub cloud tracker dashboard pinged your phone!'
+          }
+        );
+        alert('Urgent test alert sent to your phones!');
+      } catch (e) {
+        alert('Error sending test alert: ' + e.message);
+      }
     }
 
     loadStatus();
