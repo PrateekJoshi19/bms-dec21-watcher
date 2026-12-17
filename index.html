@@ -69,23 +69,19 @@
       }
     }
 
-    async function sendTestAlert() {
-      try {
-        const res = await fetch('https://ntfy.sh', {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify({
-            topic: 'prateek-bms-dec21-tickets',
-            title: 'Test Alert from Tracker',
-            message: 'Your GitHub cloud tracker dashboard pinged your phone!',
-            priority: 5,
-            tags: ['bell']
-          })
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        alert('Urgent test alert delivered to ntfy!');
-      } catch (e) {
-        alert('Error sending test alert: ' + e.message);
+    function sendTestAlert() {
+      const payload = JSON.stringify({
+        topic: 'prateek-bms-dec21-tickets',
+        title: 'Test Alert from Tracker',
+        message: 'Your GitHub cloud tracker dashboard pinged your phone!',
+        priority: 5,
+        tags: ['bell']
+      });
+      const sent = navigator.sendBeacon('https://ntfy.sh', new Blob([payload], { type: 'text/plain' }));
+      if (sent) {
+        alert('Urgent test alert sent! Check your locked phones.');
+      } else {
+        window.open('https://ntfy.sh/prateek-bms-dec21-tickets', '_blank');
       }
     }
 
