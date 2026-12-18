@@ -1,5 +1,5 @@
 {
-  "updated_at": "09:04:15 PM",
+  "updated_at": "09:05:29 PM",
   "targets": [
     {
       "movie": "Avengers: Doomsday (English)",
@@ -7,8 +7,8 @@
       "format_tag": "PXL",
       "url": "https://in.bookmyshow.com/movies/national-capital-region-ncr/avengers-doomsday/buytickets/ET00526366/20261221?etCodes=*&language=english&refEventCode=ET00526366",
       "found": false,
-      "status": "Dec 21 not active yet for Avengers: Doomsday (English)",
-      "last_checked": "09:04:10 PM"
+      "status": "Dec 21 page open, waiting for PVR: Superplex Mall Of India, Noida (PXL)",
+      "last_checked": "09:05:24 PM"
     },
     {
       "movie": "Dune: Part Three (English)",
@@ -17,10 +17,15 @@
       "url": "https://in.bookmyshow.com/movies/national-capital-region-ncr/dune-part-three/buytickets/ET00526290/20261221?etCodes=ET00526290&language=english&refEventCode=ET00526290",
       "found": false,
       "status": "Dec 21 page open, waiting for PVR IMAX with Laser, Priya: Delhi (IMAX)",
-      "last_checked": "09:04:15 PM"
+      "last_checked": "09:05:29 PM"
     }
   ],
   "logs": [
+    "[09:05:29 PM] Dec 21 page open, waiting for PVR IMAX with Laser, Priya: Delhi (IMAX)",
+    "[09:05:24 PM] Checking Dune: Part Three (English) -> PVR IMAX with Laser, Priya: Delhi [IMAX]...",
+    "[09:05:24 PM] Dec 21 page open, waiting for PVR: Superplex Mall Of India, Noida (PXL)",
+    "[09:05:20 PM] Checking Avengers: Doomsday (English) -> PVR: Superplex Mall Of India, Noida [PXL]...",
+    "[09:04:16 PM] Sleeping 63s before next check...",
     "[09:04:15 PM] Dec 21 page open, waiting for PVR IMAX with Laser, Priya: Delhi (IMAX)",
     "[09:04:10 PM] Checking Dune: Part Three (English) -> PVR IMAX with Laser, Priya: Delhi [IMAX]...",
     "[09:04:10 PM] Dec 21 not active yet for Avengers: Doomsday (English)",
@@ -45,11 +50,6 @@
     "[08:59:27 PM] Checking Dune: Part Three (English) -> PVR IMAX with Laser, Priya: Delhi [IMAX]...",
     "[08:59:27 PM] Dec 21 not active yet for Avengers: Doomsday (English)",
     "[08:59:21 PM] Checking Avengers: Doomsday (English) -> PVR: Superplex Mall Of India, Noida [PXL]...",
-    "[08:58:33 PM] Sleeping 48s before next check...",
-    "[08:58:31 PM] Dec 21 page open, waiting for PVR IMAX with Laser, Priya: Delhi (IMAX)",
-    "[08:58:27 PM] Checking Dune: Part Three (English) -> PVR IMAX with Laser, Priya: Delhi [IMAX]...",
-    "[08:58:27 PM] Dec 21 not active yet for Avengers: Doomsday (English)",
-    "[08:58:21 PM] Checking Avengers: Doomsday (English) -> PVR: Superplex Mall Of India, Noida [PXL]...",
-    "[08:57:33 PM] Sleeping 48s before next check..."
+    "[08:58:33 PM] Sleeping 48s before next check..."
   ]
 }
